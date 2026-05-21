@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import {Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { AuthSessionProvider } from "@/components/shared/session-provider";
 
-const inter = Inter({ subsets: ["latin"] });
+
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
 
 export const metadata: Metadata = {
   title: "DevFolio — Your developer portfolio",
@@ -13,8 +24,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors`}>
+    <html lang="en" suppressHydrationWarning
+    className={(geistSans.variable,
+        geistMono.variable,
+        "font-sans"
+        )}
+    >
+      <body className={`${geistSans.className} bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors`}>
         <AuthSessionProvider>
           <ThemeProvider>
             {children}
